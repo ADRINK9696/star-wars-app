@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Animated, { SlideInLeft } from 'react-native-reanimated';
 
-export default function Swipeable({ item, onSwipe }) {
+export default function Swipeable({ item, onSwipe, actionLabel }) {
   const scrollRef = useRef(null);
   const revealed = useRef(false);
   const [pageWidth, setPageWidth] = useState(0);
@@ -56,7 +56,15 @@ export default function Swipeable({ item, onSwipe }) {
               {item.meta ? <Text style={styles.meta}>{item.meta}</Text> : null}
             </View>
           </TouchableOpacity>
-          <View style={[styles.swipeBlank, { width: pageWidth }]} />
+          <View
+            style={[
+              styles.swipeBlank,
+              { width: pageWidth },
+              actionLabel ? styles.swipeAction : null,
+            ]}
+          >
+            {actionLabel ? <Text style={styles.swipeActionText}>{actionLabel}</Text> : null}
+          </View>
         </ScrollView>
       ) : null}
     </Animated.View>
@@ -91,6 +99,17 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   swipeBlank: {
-    height: 30,
+    minHeight: 72,
+  },
+  swipeAction: {
+    backgroundColor: '#FFE81F',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+  },
+  swipeActionText: {
+    color: '#0B0E14',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });

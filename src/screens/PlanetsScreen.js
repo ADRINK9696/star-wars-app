@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native';
 import ResourceList from '../components/ResourceList';
 import ScreenLayout from '../components/ScreenLayout';
 import useSwapiList from '../hooks/useSwapiList';
@@ -11,12 +12,14 @@ function formatPopulation(population) {
 }
 
 export default function PlanetsScreen() {
+  const navigation = useNavigation();
   const { items, loading, error, reload } = useSwapiList('planets');
   const planets = items.map((planet) => ({
     url: planet.url,
     title: planet.name,
     detail: `${planet.climate} · ${planet.terrain}`,
     meta: formatPopulation(planet.population),
+    planet,
   }));
 
   return (
@@ -27,6 +30,9 @@ export default function PlanetsScreen() {
         error={error}
         onRetry={reload}
         emptyLabel="No planets found."
+        actionLabel="Details"
+        hint="Swipe a planet to the left to open its details."
+        onItemSwipe={(item) => navigation.navigate('PlanetDetail', { planet: item.planet })}
       />
     </ScreenLayout>
   );

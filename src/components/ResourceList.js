@@ -11,10 +11,24 @@ import {
 } from 'react-native';
 import Swipeable from './Swipeable';
 
-export default function ResourceList({ items, loading, error, onRetry, emptyLabel }) {
+export default function ResourceList({
+  items,
+  loading,
+  error,
+  onRetry,
+  emptyLabel,
+  onItemSwipe,
+  actionLabel,
+  hint,
+}) {
   const [selectedItem, setSelectedItem] = useState(null);
 
-  function showItem(item) {
+  function handleSwipe(item) {
+    if (onItemSwipe) {
+      onItemSwipe(item);
+      return;
+    }
+
     setSelectedItem(item);
   }
 
@@ -55,11 +69,17 @@ export default function ResourceList({ items, loading, error, onRetry, emptyLabe
           />
         }
       >
+        {hint ? <Text style={styles.hint}>{hint}</Text> : null}
         {items.length === 0 ? (
           <Text style={styles.statusText}>{emptyLabel}</Text>
         ) : (
           items.map((item) => (
-            <Swipeable key={item.url} item={item} onSwipe={showItem} />
+            <Swipeable
+              key={item.url}
+              item={item}
+              actionLabel={actionLabel}
+              onSwipe={handleSwipe}
+            />
           ))
         )}
       </ScrollView>
@@ -110,6 +130,13 @@ const styles = StyleSheet.create({
     color: '#B8C0CC',
     fontSize: 16,
     textAlign: 'center',
+  },
+  hint: {
+    paddingHorizontal: 24,
+    paddingTop: 14,
+    paddingBottom: 4,
+    color: '#8B95A7',
+    fontSize: 13,
   },
   errorText: {
     color: '#F5F7FA',
