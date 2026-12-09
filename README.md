@@ -15,6 +15,6 @@ Then open the project in Expo Go, an emulator, or the browser.
 
 ## Expo Snack
 
-https://snack.expo.dev/rDN-JK-Bo10zVkb-AeOkj
+https://snack.expo.dev/a09Yk4Lut-dV7o8uJEsIz
 
 Use the Web or iOS preview for the bottom tabs. Switch the preview to Android for the drawer.
